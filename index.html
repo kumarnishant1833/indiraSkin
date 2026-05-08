@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indra Skin Clinic – Dr. Ajay Kumar Rai | Dermatologist in Lucknow</title>
+<meta name="description" content="Indra Skin Clinic – Expert dermatology care by Dr. Ajay Kumar Rai in Vikas Nagar, Lucknow. Book your appointment today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ===================== CSS VARIABLES ===================== */
+  :root {
+    --navy: #1a3a4a;
+    --navy-light: #244d62;
+    --gold: #b8935a;
+    --gold-light: #d4aa72;
+    --gold-pale: #f5ede0;
+    --mint: #eaf4f0;
+    --mint-deep: #c5e0d8;
+    --white: #ffffff;
+    --off-white: #fafbfc;
+    --text-dark: #1a2533;
+    --text-mid: #4a5568;
+    --text-light: #8a9ab0;
+    --border: #e4eaef;
+    --shadow-sm: 0 2px 12px rgba(26,58,74,0.07);
+    --shadow-md: 0 8px 32px rgba(26,58,74,0.11);
+    --shadow-lg: 0 20px 60px rgba(26,58,74,0.14);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ===================== RESET ===================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+  /* ===================== LOADER ===================== */
+  #loader {
+    position: fixed; inset: 0;
+    background: var(--navy);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    color: var(--white);
+    letter-spacing: 2px;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .loader-logo span {
+    display: block;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 4px;
+    color: var(--gold-light);
+    font-weight: 500;
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+  .loader-line {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { transform: scaleX(0.3); opacity: 0.4; }
+    50% { transform: scaleX(1); opacity: 1; }
+  }
+  .loader-dots {
+    display: flex; gap: 8px;
+  }
+  .loader-dots span {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    animation: dotPulse 1.2s ease-in-out infinite;
+  }
+  .loader-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loader-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.2; transform: scale(0.7); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+  .loader-credit {
+    position: absolute;
+    bottom: 28px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.5px;
+  }
+  .loader-credit a {
+    color: var(--gold-light);
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+  .loader-credit a:hover { opacity: 0.8; }
+
+  /* ===================== NAVBAR ===================== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 999;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+  }
+  nav.scrolled {
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav-brand-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-brand-icon svg { width: 22px; height: 22px; fill: var(--gold-light); }
+  .nav-brand-text strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+  .nav-brand-text small {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+  }
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-mid);
+    letter-spacing: 0.3px;
+    position: relative;
+    padding-bottom: 3px;
+    transition: color 0.2s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--navy);
+    color: var(--white) !important;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px;
+    transition: var(--transition) !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--white) !important; transform: translateY(-1px); }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    width: 28px; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; height: 2px; width: 100%;
+    background: var(--navy);
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .mobile-menu {
+    display: none; position: fixed;
+    top: 72px; left: 0; right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    flex-direction: column; gap: 4px;
+    box-shadow: var(--shadow-md);
+    z-index: 998;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-mid);
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu a:hover { color: var(--navy); }
+
+  /* ===================== HERO ===================== */
+  #hero {
+    min-height: 100vh;
+    padding-top: 72px;
+    background: linear-gradient(160deg, #f8fbfd 0%, var(--mint) 60%, #eaf0f8 100%);
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    opacity: 0.35;
+  }
+  .hero-bg-shape.one {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, var(--mint-deep), transparent);
+    top: -100px; right: -100px;
+  }
+  .hero-bg-shape.two {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, #dce8f5, transparent);
+    bottom: -80px; left: -80px;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(26,58,74,0.07);
+    border: 1px solid rgba(26,58,74,0.13);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .hero-badge .dot {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4.5vw, 58px);
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-subtitle {
+    font-size: 17px;
+    color: var(--text-mid);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 36px;
+  }
+  .hero-actions {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 13px 26px;
+    border-radius: 50px;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--white);
+    box-shadow: 0 4px 18px rgba(26,58,74,0.22);
+  }
+  .btn-primary:hover { background: var(--navy-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26,58,74,0.28); }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--white);
+    box-shadow: 0 4px 18px rgba(184,147,90,0.28);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(184,147,90,0.35); }
+  .btn-outline {
+    background: transparent;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+  }
+  .btn-outline:hover { background: var(--navy); color: var(--white); transform: translateY(-2px); }
+  .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .hero-stats {
+    display: flex; gap: 32px; flex-wrap: wrap;
+  }
+  .hero-stat {
+    text-align: left;
+  }
+  .hero-stat strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .hero-stat span {
+    font-size: 12.5px;
+    color: var(--text-light);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .hero-image-col {
+    position: relative;
+  }
+  .hero-image-wrap {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .img-placeholder {
+    background: linear-gradient(135deg, #d8e8f0, #c5d8e8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--navy);
+    opacity: 0.75;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    border-radius: 24px;
+    border: 2px dashed var(--mint-deep);
+  }
+  .img-placeholder svg { width: 40px; height: 40px; opacity: 0.5; }
+  .img-placeholder.hero-ph { height: 480px; }
+  .img-placeholder.doctor-ph { height: 400px; border-radius: var(--radius); }
+  .img-placeholder.gallery-ph { height: 200px; }
+  .img-placeholder.small-ph { height: 120px; }
+  .hero-float-card {
+    position: absolute;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    box-shadow: var(--shadow-md);
+    display: flex; align-items: center; gap: 12px;
+    min-width: 180px;
+  }
+  .hero-float-card.top-left {
+    top: 24px; left: -24px;
+  }
+  .hero-float-card.bottom-right {
+    bottom: 32px; right: -20px;
+  }
+  .float-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .float-icon.green { background: #e8f5ee; }
+  .float-icon.gold { background: var(--gold-pale); }
+  .float-icon svg { width: 20px; height: 20px; }
+  .float-text strong { display: block; font-size: 15px; color: var(--navy); font-weight: 700; }
+  .float-text span { font-size: 11.5px; color: var(--text-light); }
+
+  /* ===================== SECTIONS ===================== */
+  section { padding: 100px 24px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 28px; height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 46px);
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 16.5px;
+    color: var(--text-mid);
+    max-width: 580px;
+    line-height: 1.75;
+  }
+  .divider {
+    width: 56px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 3px;
+    margin: 20px 0 40px;
+  }
+
+  /* ===================== ABOUT ===================== */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+  .about-visual { position: relative; }
+  .about-badge {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    text-align: center;
+    min-width: 150px;
+    box-shadow: var(--shadow-md);
+  }
+  .about-badge strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold-light);
+  }
+  .about-badge span { font-size: 12px; color: rgba(255,255,255,0.7); }
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 36px;
+  }
+  .about-feature {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--off-white);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+  }
+  .about-feature:hover { border-color: var(--mint-deep); transform: translateY(-2px); }
+  .about-feature-icon {
+    width: 36px; height: 36px; min-width: 36px;
+    background: var(--mint);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-feature-icon svg { width: 18px; height: 18px; }
+  .about-feature-text strong { display: block; font-size: 13.5px; color: var(--navy); margin-bottom: 2px; }
+  .about-feature-text span { font-size: 12px; color: var(--text-light); }
+
+  /* ===================== DOCTOR ===================== */
+  #doctor { background: var(--mint); }
+  .doctor-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .doctor-image-col { position: relative; }
+  .doctor-qual-card {
+    position: absolute;
+    bottom: -18px; right: -18px;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    box-shadow: var(--shadow-md);
+    min-width: 200px;
+  }
+  .qual-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--text-mid);
+    border-bottom: 1px solid var(--border);
+  }
+  .qual-item:last-child { border-bottom: none; }
+  .qual-item span { font-weight: 600; color: var(--navy); font-size: 13.5px; }
+  .qual-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  .doctor-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .doctor-title {
+    font-size: 15px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+  }
+  .doctor-bio {
+    font-size: 15.5px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+  .doctor-specialties {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 32px;
+  }
+  .specialty-tag {
+    background: var(--white);
+    border: 1px solid var(--mint-deep);
+    color: var(--navy-light);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 50px;
+    transition: var(--transition);
+  }
+  .specialty-tag:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .doctor-contact-row {
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+
+  /* ===================== TREATMENTS ===================== */
+  #treatments { background: var(--white); }
+  .treatments-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .treatment-card {
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+    cursor: default;
+  }
+  .treatment-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--mint-deep);
+    box-shadow: var(--shadow-md);
+  }
+  .treatment-icon-wrap {
+    padding: 28px 28px 0;
+  }
+  .treatment-icon {
+    width: 52px; height: 52px;
+    background: var(--mint);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    transition: var(--transition);
+  }
+  .treatment-card:hover .treatment-icon { background: var(--navy); }
+  .treatment-icon svg { width: 26px; height: 26px; transition: var(--transition); }
+  .treatment-card:hover .treatment-icon svg path,
+  .treatment-card:hover .treatment-icon svg circle,
+  .treatment-card:hover .treatment-icon svg rect { stroke: var(--white) !important; }
+  .treatment-body { padding: 0 28px 28px; }
+  .treatment-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .treatment-body p {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+  .treatment-more {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    transition: gap 0.2s;
+  }
+  .treatment-card:hover .treatment-more { gap: 9px; }
+
+  /* ===================== WHY CHOOSE US ===================== */
+  #why { background: var(--navy); }
+  #why .section-label { color: var(--gold-light); }
+  #why .section-label::before { background: var(--gold-light); }
+  #why .section-title { color: var(--white); }
+  #why .section-sub { color: rgba(255,255,255,0.6); }
+  #why .divider { background: linear-gradient(90deg, var(--gold-light), var(--gold)); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .why-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 32px;
+    transition: var(--transition);
+    display: flex; gap: 20px; align-items: flex-start;
+  }
+  .why-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(184,147,90,0.4);
+    transform: translateY(-3px);
+  }
+  .why-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.08);
+    line-height: 1;
+    min-width: 48px;
+    margin-top: -6px;
+  }
+  .why-text h3 {
+    font-size: 17px;
+    color: var(--white);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .why-text p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.58);
+    line-height: 1.75;
+  }
+  .why-icon-row {
+    display: flex; justify-content: center;
+    gap: 40px; flex-wrap: wrap;
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .why-stat {
+    text-align: center;
+  }
+  .why-stat strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .why-stat span {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.3px;
+  }
+
+  /* ===================== GALLERY ===================== */
+  #gallery { background: var(--off-white); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+  }
+  .gallery-item {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+  .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+  .gallery-item:first-child .img-placeholder.gallery-ph { height: 416px; }
+  .gallery-item:hover { transform: scale(1.02); box-shadow: var(--shadow-md); }
+
+  /* ===================== APPOINTMENT ===================== */
+  #appointment { background: var(--white); }
+  .appt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .appt-info h2 { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--navy); margin-bottom: 16px; }
+  .appt-info p { font-size: 15.5px; color: var(--text-mid); line-height: 1.8; margin-bottom: 32px; }
+  .contact-detail {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-detail:last-child { border-bottom: none; }
+  .contact-detail-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    background: var(--mint);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .contact-detail-icon svg { width: 20px; height: 20px; }
+  .contact-detail-text strong { display: block; font-size: 14.5px; color: var(--navy); margin-bottom: 3px; }
+  .contact-detail-text span { font-size: 14px; color: var(--text-mid); line-height: 1.5; }
+  .appt-form-wrap {
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+  }
+  .appt-form-wrap h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .appt-form-wrap p { font-size: 14px; color: var(--text-light); margin-bottom: 28px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.3px;
+    margin-bottom: 7px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px;
+    color: var(--text-dark);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--navy);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-submit {
+    width: 100%;
+    padding: 14px;
+    border-radius: 50px;
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    margin-top: 6px;
+  }
+  .form-submit:hover { background: var(--gold); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(184,147,90,0.3); }
+  #form-success {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    background: #e8f5ee;
+    border-radius: var(--radius-sm);
+    color: #2d7a4f;
+    font-weight: 600;
+    margin-top: 16px;
+    font-size: 15px;
+  }
+
+  /* ===================== MAP ===================== */
+  #map-section { background: var(--mint); padding: 80px 24px; }
+  .map-inner { max-width: 1200px; margin: 0 auto; }
+  .map-header { text-align: center; margin-bottom: 40px; }
+  .map-wrap {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    background: linear-gradient(135deg, #d0e4ee, #b8d0de);
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--navy);
+    border: 2px dashed var(--mint-deep);
+  }
+  .map-wrap iframe {
+    width: 100%; height: 100%; border: none; display: block;
+  }
+  .map-actions {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  /* ===================== FAQ ===================== */
+  #faq { background: var(--white); }
+  .faq-grid {
+    max-width: 780px;
+    margin: 48px auto 0;
+  }
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .faq-item.active { box-shadow: var(--shadow-sm); border-color: var(--mint-deep); }
+  .faq-question {
+    width: 100%;
+    padding: 20px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--navy);
+    background: var(--white);
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .faq-item.active .faq-question { background: var(--mint); }
+  .faq-arrow {
+    width: 28px; height: 28px; min-width: 28px;
+    background: var(--mint);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s, background 0.2s;
+  }
+  .faq-item.active .faq-arrow { transform: rotate(180deg); background: var(--navy); }
+  .faq-arrow svg { width: 14px; height: 14px; transition: stroke 0.2s; }
+  .faq-item.active .faq-arrow svg polyline { stroke: var(--white); }
+  .faq-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.2s;
+  }
+  .faq-item.active .faq-answer { max-height: 300px; }
+  .faq-answer-inner {
+    padding: 0 24px 20px;
+    font-size: 14.5px;
+    color: var(--text-mid);
+    line-height: 1.75;
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    background: #0f2330;
+    color: rgba(255,255,255,0.7);
+    padding: 72px 24px 32px;
+  }
+  .footer-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 56px;
+  }
+  .footer-brand-logo {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+  }
+  .footer-brand-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .footer-brand-icon svg { width: 22px; height: 22px; fill: var(--gold-light); }
+  .footer-brand-name { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--white); }
+  .footer-brand-desc { font-size: 14px; line-height: 1.75; color: rgba(255,255,255,0.5); max-width: 280px; margin-bottom: 24px; }
+  .footer-social { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .social-btn:hover { background: var(--gold); }
+  .social-btn svg { width: 16px; height: 16px; fill: var(--white); }
+  .footer-col h4 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .footer-col ul li { margin-bottom: 12px; }
+  .footer-col ul li a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .footer-col address { font-style: normal; font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.75; }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px;
+  }
+  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.35); }
+  .footer-bottom a { color: var(--gold-light); }
+
+  /* ===================== ANIMATIONS ===================== */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-up.delay-1 { transition-delay: 0.1s; }
+  .fade-up.delay-2 { transition-delay: 0.2s; }
+  .fade-up.delay-3 { transition-delay: 0.3s; }
+  .fade-up.delay-4 { transition-delay: 0.4s; }
+
+  /* ===================== BACK TO TOP ===================== */
+  #btt {
+    position: fixed; bottom: 28px; right: 28px;
+    width: 46px; height: 46px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    z-index: 800;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: var(--transition);
+    border: none;
+  }
+  #btt.visible { opacity: 1; transform: translateY(0); }
+  #btt:hover { background: var(--gold); }
+  #btt svg { width: 18px; height: 18px; stroke: var(--white); }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-image-col { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .doctor-inner { grid-template-columns: 1fr; }
+    .doctor-image-col { max-width: 360px; }
+    .treatments-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: 1fr; }
+    .appt-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:first-child { grid-column: span 2; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 72px 20px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .treatments-grid { grid-template-columns: 1fr; }
+    .about-features { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .why-grid { gap: 16px; }
+    .why-card { padding: 24px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .hero-stats { gap: 24px; }
+    .appt-form-wrap { padding: 28px 20px; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:first-child { grid-column: span 1; }
+    .gallery-item:first-child .img-placeholder.gallery-ph { height: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">
+    Indra Skin Clinic
+    <span>Dermatology &amp; Skin Care</span>
+  </div>
+  <div class="loader-line"></div>
+  <div class="loader-dots">
+    <span></span><span></span><span></span>
+  </div>
+  <p class="loader-credit">Made with love by <a href="[PASTE_PORTFOLIO_LINK_HERE]" target="_blank" rel="noopener">Prateek</a></p>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand">
+      <div class="nav-brand-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C9.24 2 7 4.24 7 7c0 2.04 1.15 3.82 2.85 4.72C7.53 12.89 6 15.27 6 18h2c0-2.21 1.79-4 4-4s4 1.79 4 4h2c0-2.73-1.53-5.11-3.85-6.28C15.85 10.82 17 9.04 17 7c0-2.76-2.24-5-5-5zm0 8c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3z"/></svg>
+      </div>
+      <div class="nav-brand-text">
+        <strong>Indra Skin Clinic</strong>
+        <small>Dr. Ajay Kumar Rai</small>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#doctor">Doctor</a></li>
+      <li><a href="#treatments">Treatments</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#appointment" class="nav-cta">Book Appointment</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#doctor" onclick="toggleMenu()">Doctor</a>
+  <a href="#treatments" onclick="toggleMenu()">Treatments</a>
+  <a href="#why" onclick="toggleMenu()">Why Choose Us</a>
+  <a href="#faq" onclick="toggleMenu()">FAQ</a>
+  <a href="#appointment" onclick="toggleMenu()">Book Appointment</a>
+  <a href="tel:+919415014154" style="color:var(--gold);font-weight:700;">📞 +91-9415014154</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-shape one"></div>
+  <div class="hero-bg-shape two"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge fade-up"><span class="dot"></span>Lucknow's Trusted Skin Specialist</div>
+      <h1 class="hero-title fade-up delay-1">
+        Expert Care for<br>
+        <em>Your Skin's</em> Health &amp;<br>Confidence
+      </h1>
+      <p class="hero-subtitle fade-up delay-2">
+        Indra Skin Clinic offers advanced dermatological solutions under the expertise of Dr. Ajay Kumar Rai — bringing clarity, comfort, and confidence to every patient in Lucknow.
+      </p>
+      <div class="hero-actions fade-up delay-3">
+        <a href="#appointment" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Appointment
+        </a>
+        <a href="tel:+919415014154" class="btn btn-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.58 1.23h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.87-1.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Now
+        </a>
+        <a href="https://maps.google.com/?q=3/133+Sector+3+Vikas+Nagar+Lucknow" target="_blank" rel="noopener" class="btn btn-outline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Get Directions
+        </a>
+      </div>
+      <div class="hero-stats fade-up delay-4">
+        <div class="hero-stat">
+          <strong>15+</strong>
+          <span>Years Experience</span>
+        </div>
+        <div class="hero-stat">
+          <strong>10K+</strong>
+          <span>Happy Patients</span>
+        </div>
+        <div class="hero-stat">
+          <strong>30+</strong>
+          <span>Skin Conditions</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image-col fade-up delay-2">
+      <div class="hero-image-wrap">
+        <div class="img-placeholder hero-ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Clinic Hero Image<br><small>Add a clinic/reception photo here</small></span>
+        </div>
+      </div>
+      <div class="hero-float-card top-left">
+        <div class="float-icon green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2d7a4f" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="float-text">
+          <strong>NABH Compliant</strong>
+          <span>Quality Assured</span>
+        </div>
+      </div>
+      <div class="hero-float-card bottom-right">
+        <div class="float-icon gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="float-text">
+          <strong>Mon – Sat</strong>
+          <span>10 AM – 7 PM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual fade-up">
+        <div class="img-placeholder" style="height:420px; border-radius:var(--radius);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Clinic Interior / Exterior<br><small>Replace with your clinic photo</small></span>
+        </div>
+        <div class="about-badge">
+          <strong>2010</strong>
+          <span>Est. in Lucknow</span>
+        </div>
+      </div>
+      <div class="about-content fade-up delay-2">
+        <div class="section-label">About the Clinic</div>
+        <h2 class="section-title">Where Science Meets<br>Skin Wellness</h2>
+        <div class="divider"></div>
+        <p style="font-size:15.5px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">
+          Indra Skin Clinic has been a beacon of dermatological care in the heart of Vikas Nagar, Lucknow for over a decade. Founded and led by Dr. Ajay Kumar Rai, we are committed to providing evidence-based, patient-centred care for all skin, hair, and nail concerns.
+        </p>
+        <p style="font-size:15.5px;color:var(--text-mid);line-height:1.8;margin-bottom:32px;">
+          Our clinic combines clinical expertise with compassion — creating an environment where patients feel heard, comfortable, and confident in their treatment journey. We serve patients across Lucknow and the wider Uttar Pradesh region.
+        </p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="about-feature-text">
+              <strong>Safe &amp; Hygienic</strong>
+              <span>Sterilised equipment, clean environment</span>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <div class="about-feature-text">
+              <strong>Timely Consultations</strong>
+              <span>Minimal wait, maximum care</span>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div class="about-feature-text">
+              <strong>Patient-First Approach</strong>
+              <span>Empathetic, personalised care</span>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="about-feature-text">
+              <strong>Modern Diagnostics</strong>
+              <span>Up-to-date treatment protocols</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTOR -->
+<section id="doctor">
+  <div class="container">
+    <div class="doctor-inner">
+      <div class="doctor-image-col fade-up">
+        <div class="img-placeholder doctor-ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>
+          <span>Doctor's Photo<br><small>Add Dr. Ajay Kumar Rai's portrait</small></span>
+        </div>
+        <div class="doctor-qual-card">
+          <div class="qual-item"><span class="qual-dot"></span><span>MBBS</span> – Medical Graduate</div>
+          <div class="qual-item"><span class="qual-dot"></span><span>MD (Skin &amp; VD)</span> – Dermatology</div>
+          <div class="qual-item"><span class="qual-dot"></span><span>15+ Yrs</span> – Clinical Practice</div>
+        </div>
+      </div>
+      <div class="doctor-content fade-up delay-2">
+        <div class="section-label">Meet the Specialist</div>
+        <h2 class="doctor-name">Dr. Ajay Kumar Rai</h2>
+        <p class="doctor-title">MBBS, MD (Dermatology) · Senior Dermatologist</p>
+        <p class="doctor-bio">
+          Dr. Ajay Kumar Rai is an experienced and respected dermatologist based in Lucknow, Uttar Pradesh. With over 15 years of clinical practice, he has dedicated his career to diagnosing and treating a broad range of skin, hair, and nail conditions with precision and compassion.
+        </p>
+        <p class="doctor-bio">
+          His patient-centred philosophy focuses on clear communication, thorough diagnosis, and evidence-based treatment — ensuring every patient leaves with a plan they understand and trust. He regularly updates his knowledge with the latest advances in dermatology to bring the best care to his patients.
+        </p>
+        <div class="doctor-specialties">
+          <span class="specialty-tag">Acne &amp; Scarring</span>
+          <span class="specialty-tag">Psoriasis</span>
+          <span class="specialty-tag">Eczema</span>
+          <span class="specialty-tag">Hair Loss</span>
+          <span class="specialty-tag">Vitiligo</span>
+          <span class="specialty-tag">Fungal Infections</span>
+          <span class="specialty-tag">Skin Allergy</span>
+          <span class="specialty-tag">Cosmetic Dermatology</span>
+        </div>
+        <div class="doctor-contact-row">
+          <a href="tel:+919415014154" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.58 1.23h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.87-1.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call Clinic
+          </a>
+          <a href="#appointment" class="btn btn-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book Consultation
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TREATMENTS -->
+<section id="treatments">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="section-label fade-up" style="justify-content:center;">Our Treatments</div>
+      <h2 class="section-title fade-up delay-1">Comprehensive Skin Care<br>Services We Offer</h2>
+      <div class="divider fade-up delay-2" style="margin:20px auto 0;"></div>
+      <p class="section-sub fade-up delay-2" style="margin: 8px auto 0;">From common skin conditions to advanced cosmetic procedures, our clinic offers a wide range of dermatological services tailored to your individual needs.</p>
+    </div>
+    <div class="treatments-grid">
+      <!-- Card 1 -->
+      <div class="treatment-card fade-up">
+        <div class="treatment-icon-wrap">
+          <div class="treatment-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+        </div>
+        <div class="treatment-body">
+          <h3>Acne &amp; Scar Treatment</h3>
+          <p>Targeted therapies for active acne, comedones, and post-inflammatory scarring using advanced protocols and prescription medications.</p>
+          <span class="treatment-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="treatment-card fade-up delay-1">
+        <div class="treatment-icon-wrap">
+          <div class="treatment-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.8"><path d="M12 22c-4.97 0-9-4.03-9-9s4.03-9 9-9 9 4.03 9 9"/><path d="M12 8v4l2.5 2.5"/></svg>
+          </div>
+        </div>
+        <div class="treatment-body">
+          <h3>Eczema &amp; Dermatitis</h3>
+          <p>Comprehensive management of atopic dermatitis, contact dermatitis, and related inflammatory skin conditions for lasting relief.</p>
+          <span class="treatment-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="treatment-card fade-up delay-2">
+        <div class="treatment-icon-wrap">
+          <div class="treatment-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M5 22c0-3.87 3.13-7 7-7s7 3.13 7 7"/></svg>
+          </div>
+        </div>
+        <div class="treatment-body">
+          <h3>Hair Loss &amp; Scalp Therapy</h3>
+          <p>Diagnosis and treatment of alopecia, dandruff, scalp psoriasis, and other scalp disorders. PRP and other evidence-based approaches available.</p>
+          <span class="treatment-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="treatment-card fade-up">
+        <div class="treatment-icon-wrap">
+          <div class="treatment-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M8 12h8M12 8v8"/></svg>
+          </div>
+        </div>
+        <div class="treatment-body">
+          <h3>Psoriasis Management</h3>
+          <p>Long-term management plans for plaque psoriasis and other variants, including topical, systemic, and phototherapy options as appropriate.</p>
+          <span class="treatment-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="treatment-card fade-up delay-1">
+        <div class="treatment-icon-wrap">
+          <div class="treatment-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+          </div>
+        </div>
+        <div class="treatment-body">
+          <h3>Vitiligo Treatment</h3>
+          <p>Expert care for vitiligo including medical therapies, phototherapy, and holistic counselling to support patients through their journey.</p>
+          <span class="treatment-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </div>
+      <!-- Card 6 -->
+      <div class="treatment-card fade-up delay-2">
+        <div class="treatment-icon-wrap">
+          <div class="treatment-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+        </div>
+        <div class="treatment-body">
+          <h3>Fungal &amp; Skin Infections</h3>
+          <p>Accurate diagnosis and effective treatment of ringworm, athlete's foot, nail fungus, bacterial infections, and other common dermatoses.</p>
+          <span class="treatment-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </div>
+      <!-- Card 7 -->
+      <div class="treatment-card fade-up">
+        <div class="treatment-icon-wrap">
+          <div class="treatment-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+        </div>
+        <div class="treatment-body">
+          <h3>Skin Allergy &amp; Urticaria</h3>
+          <p>Investigation and management of allergic skin conditions including urticaria (hives), angioedema, and hypersensitivity reactions.</p>
+          <span class="treatment-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </div>
+      <!-- Card 8 -->
+      <div class="treatment-card fade-up delay-1">
+        <div class="treatment-icon-wrap">
+          <div class="treatment-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </div>
+        </div>
+        <div class="treatment-body">
+          <h3>Cosmetic Dermatology</h3>
+          <p>Non-surgical aesthetic treatments including chemical peels, mole removal, skin brightening, and anti-ageing procedures for a confident look.</p>
+          <span class="treatment-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </div>
+      <!-- Card 9 -->
+      <div class="treatment-card fade-up delay-2">
+        <div class="treatment-icon-wrap">
+          <div class="treatment-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+        </div>
+        <div class="treatment-body">
+          <h3>Paediatric Dermatology</h3>
+          <p>Gentle, specialised care for skin conditions in children and infants including nappy rash, childhood eczema, and viral skin infections.</p>
+          <span class="treatment-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="container">
+    <div class="section-label fade-up">Why Indra Skin Clinic</div>
+    <h2 class="section-title fade-up delay-1">Reasons Patients Choose<br>Us — And Stay With Us</h2>
+    <div class="divider fade-up delay-2"></div>
+    <p class="section-sub fade-up delay-2">We don't just treat conditions — we build lasting relationships of trust with every patient who walks through our doors.</p>
+    <div class="why-grid fade-up delay-2">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <div class="why-text">
+          <h3>Experienced Specialist</h3>
+          <p>Dr. Ajay Kumar Rai brings over 15 years of focused dermatological experience, ensuring every diagnosis is thorough and every treatment plan is personalised.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <div class="why-text">
+          <h3>Affordable &amp; Transparent Pricing</h3>
+          <p>We believe quality skin care should be accessible. Our consultation fees and treatment costs are transparent — with no hidden charges or unnecessary tests.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <div class="why-text">
+          <h3>Evidence-Based Medicine</h3>
+          <p>Every treatment recommendation at our clinic is grounded in current clinical guidelines and medical evidence — not trends or unnecessary procedures.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <div class="why-text">
+          <h3>Hygienic &amp; Safe Environment</h3>
+          <p>Our clinic follows strict sterilisation and hygiene protocols, ensuring a clean and safe environment for all patients — especially those with sensitive skin.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">05</div>
+        <div class="why-text">
+          <h3>Convenient Location</h3>
+          <p>Located near Bhasin Medicals in Vikas Nagar, Lucknow — easily accessible from Sector 3 and the surrounding residential areas of the city.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">06</div>
+        <div class="why-text">
+          <h3>Holistic &amp; Compassionate Care</h3>
+          <p>We understand that skin conditions can affect confidence and wellbeing. Our team ensures that every patient is treated with empathy, patience, and respect.</p>
+        </div>
+      </div>
+    </div>
+    <div class="why-icon-row">
+      <div class="why-stat"><strong>15+</strong><span>Years in Practice</span></div>
+      <div class="why-stat"><strong>10,000+</strong><span>Patients Treated</span></div>
+      <div class="why-stat"><strong>30+</strong><span>Conditions Managed</span></div>
+      <div class="why-stat"><strong>6</strong><span>Days a Week</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="section-label fade-up" style="justify-content:center;">Our Clinic</div>
+      <h2 class="section-title fade-up delay-1">A Welcoming Space for<br>Your Skin's Journey</h2>
+      <div class="divider fade-up delay-2" style="margin:20px auto 40px;"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-up">
+        <div class="img-placeholder gallery-ph" style="height:416px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Clinic Reception / Waiting Area<br><small>Replace with clinic photo</small></span>
+        </div>
+      </div>
+      <div class="gallery-item fade-up delay-1">
+        <div class="img-placeholder gallery-ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Consultation Room</span>
+        </div>
+      </div>
+      <div class="gallery-item fade-up delay-2">
+        <div class="img-placeholder gallery-ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Treatment Area</span>
+        </div>
+      </div>
+      <div class="gallery-item fade-up delay-1">
+        <div class="img-placeholder gallery-ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Clinic Exterior / Signage</span>
+        </div>
+      </div>
+      <div class="gallery-item fade-up delay-2">
+        <div class="img-placeholder gallery-ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Equipment / Lab</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section id="appointment">
+  <div class="container">
+    <div class="appt-grid">
+      <div class="appt-info fade-up">
+        <div class="section-label">Get In Touch</div>
+        <h2>Book Your Skin<br>Consultation Today</h2>
+        <p>Take the first step towards healthier skin. Reach out to Indra Skin Clinic to schedule a consultation with Dr. Ajay Kumar Rai. We're here to listen, diagnose, and help.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.58 1.23h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.87-1.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <strong>Phone</strong>
+            <span><a href="tel:+919415014154" style="color:var(--navy);font-weight:600;">+91-9415014154</a></span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <strong>Address</strong>
+            <span>3/133, Sector 3, Near Bhasin Medicals,<br>Vikas Nagar, Lucknow – 226022</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <strong>Clinic Hours</strong>
+            <span>Monday – Saturday: 10:00 AM – 7:00 PM<br>Sunday: Closed</span>
+          </div>
+        </div>
+        <div style="margin-top:28px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="tel:+919415014154" class="btn btn-gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.58 1.23h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.87-1.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call Now
+          </a>
+          <a href="https://maps.google.com/?q=3/133+Sector+3+Vikas+Nagar+Lucknow" target="_blank" rel="noopener" class="btn btn-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Get Directions
+          </a>
+        </div>
+      </div>
+      <div class="appt-form-wrap fade-up delay-2">
+        <h3>Request an Appointment</h3>
+        <p>Fill in the form below and we'll get back to you shortly to confirm your slot.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="fname" placeholder="Rahul" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="lname" placeholder="Sharma" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+        </div>
+        <div class="form-group">
+          <label>Concern / Treatment Area</label>
+          <select id="concern">
+            <option value="">Select a concern…</option>
+            <option>Acne &amp; Pimples</option>
+            <option>Hair Fall / Hair Loss</option>
+            <option>Eczema / Dermatitis</option>
+            <option>Psoriasis</option>
+            <option>Vitiligo</option>
+            <option>Fungal Infection</option>
+            <option>Skin Allergy</option>
+            <option>Dark Spots / Pigmentation</option>
+            <option>Cosmetic / Anti-Ageing</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" id="date">
+        </div>
+        <div class="form-group">
+          <label>Additional Notes</label>
+          <textarea id="notes" rows="3" placeholder="Describe your concern briefly…"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Request Appointment →</button>
+        <div id="form-success">✓ Thank you! We'll contact you shortly to confirm your appointment.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="map-section">
+  <div class="map-inner">
+    <div class="map-header fade-up">
+      <div class="section-label" style="justify-content:center;">Find Us</div>
+      <h2 class="section-title">Our Location in Vikas Nagar, Lucknow</h2>
+      <div class="divider" style="margin:20px auto;"></div>
+      <p class="section-sub" style="margin: 0 auto;">3/133, Sector 3, Near Bhasin Medicals, Vikas Nagar, Lucknow – 226022</p>
+    </div>
+    <div class="map-wrap fade-up delay-1">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3560.083!2d80.9598!3d26.8467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDUwJzQ4LjEiTiA4MMKwNTcnMzUuMyJF!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Indra Skin Clinic Location">
+      </iframe>
+    </div>
+    <div class="map-actions fade-up delay-2">
+      <a href="https://maps.google.com/?q=Indra+Skin+Clinic+Vikas+Nagar+Lucknow" target="_blank" rel="noopener" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Open in Google Maps
+      </a>
+      <a href="tel:+919415014154" class="btn btn-outline" style="background:var(--white);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.58 1.23h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.87-1.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call Clinic
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="section-label fade-up" style="justify-content:center;">FAQ</div>
+      <h2 class="section-title fade-up delay-1">Frequently Asked<br>Questions</h2>
+      <div class="divider fade-up delay-2" style="margin:20px auto 0;"></div>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item fade-up">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do I need a referral to see Dr. Ajay Kumar Rai?
+          <span class="faq-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">No referral is needed. You can visit Indra Skin Clinic directly for a walk-in or scheduled consultation. Simply call us on +91-9415014154 to book your preferred time slot.</div></div>
+      </div>
+      <div class="faq-item fade-up delay-1">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What skin conditions does the clinic treat?
+          <span class="faq-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">The clinic treats a wide range of conditions including acne, eczema, psoriasis, vitiligo, hair loss, fungal infections, skin allergies, urticaria, pigmentation disorders, warts, and more. Cosmetic dermatology services are also available.</div></div>
+      </div>
+      <div class="faq-item fade-up delay-2">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What are the clinic's timings?
+          <span class="faq-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Indra Skin Clinic is open Monday to Saturday, from 10:00 AM to 7:00 PM. The clinic is closed on Sundays. We recommend calling ahead to book a slot to avoid long wait times.</div></div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Is the clinic suitable for children with skin problems?
+          <span class="faq-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. Dr. Ajay Kumar Rai provides paediatric dermatology consultations and is experienced in treating skin conditions in children, including eczema, rashes, viral infections, and other childhood skin concerns.</div></div>
+      </div>
+      <div class="faq-item fade-up delay-1">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I prepare for my first dermatology consultation?
+          <span class="faq-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Arrive with a list of your current medications (if any), any previous prescriptions related to your skin concern, and a brief history of when your condition started and what may have triggered it. Avoid applying heavy makeup or creams to affected areas on the day of your appointment.</div></div>
+      </div>
+      <div class="faq-item fade-up delay-2">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Does the clinic offer cosmetic treatments?
+          <span class="faq-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes, cosmetic dermatology services are available, including chemical peels, mole removal, treatment for pigmentation, and other non-surgical skin improvement procedures. These are performed under the guidance of Dr. Rai for safe and effective outcomes.</div></div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Where exactly is the clinic located?
+          <span class="faq-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#1a3a4a" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Indra Skin Clinic is located at 3/133, Sector 3, Near Bhasin Medicals, Vikas Nagar, Lucknow – 226022. It is easily accessible from the main Vikas Nagar road and is close to well-known local landmarks.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand-col">
+      <div class="footer-brand-logo">
+        <div class="footer-brand-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C9.24 2 7 4.24 7 7c0 2.04 1.15 3.82 2.85 4.72C7.53 12.89 6 15.27 6 18h2c0-2.21 1.79-4 4-4s4 1.79 4 4h2c0-2.73-1.53-5.11-3.85-6.28C15.85 10.82 17 9.04 17 7c0-2.76-2.24-5-5-5zm0 8c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3z"/></svg>
+        </div>
+        <div class="footer-brand-name">Indra Skin Clinic</div>
+      </div>
+      <p class="footer-brand-desc">Expert dermatological care in the heart of Vikas Nagar, Lucknow. Led by Dr. Ajay Kumar Rai — your skin's trusted partner.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Clinic</a></li>
+        <li><a href="#doctor">Dr. Ajay Kumar Rai</a></li>
+        <li><a href="#treatments">Treatments</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Treatments</h4>
+      <ul>
+        <li><a href="#treatments">Acne &amp; Scarring</a></li>
+        <li><a href="#treatments">Eczema</a></li>
+        <li><a href="#treatments">Psoriasis</a></li>
+        <li><a href="#treatments">Hair Loss</a></li>
+        <li><a href="#treatments">Vitiligo</a></li>
+        <li><a href="#treatments">Cosmetic Dermatology</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <address>
+        3/133, Sector 3,<br>
+        Near Bhasin Medicals,<br>
+        Vikas Nagar,<br>
+        Lucknow – 226022<br><br>
+        <a href="tel:+919415014154" style="color:var(--gold-light);font-weight:600;">+91-9415014154</a><br><br>
+        Mon – Sat: 10 AM – 7 PM<br>
+        Sunday: Closed
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Indra Skin Clinic. All rights reserved. | Dr. Ajay Kumar Rai, Dermatologist, Lucknow</p>
+    <p>Made with love by <a href="[PASTE_PORTFOLIO_LINK_HERE]" target="_blank" rel="noopener">Prateek</a></p>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+  // ===================== LOADER =====================
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      document.getElementById('loader').classList.add('hidden');
+    }, 1800);
+  });
+
+  // ===================== NAVBAR SCROLL =====================
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function () {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+    document.getElementById('btt').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // ===================== MOBILE MENU =====================
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const burger = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    burger.classList.toggle('open');
+  }
+
+  // ===================== FAQ ACCORDION =====================
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.faq-item.active').forEach(el => el.classList.remove('active'));
+    if (!isActive) item.classList.add('active');
+  }
+
+  // ===================== FORM SUBMIT =====================
+  function submitForm() {
+    const fname = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    if (!fname || !phone) {
+      alert('Please fill in your name and phone number.');
+      return;
+    }
+    document.getElementById('form-success').style.display = 'block';
+    ['fname','lname','phone','concern','date','notes'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    setTimeout(() => {
+      document.getElementById('form-success').style.display = 'none';
+    }, 5000);
+  }
+
+  // ===================== SCROLL ANIMATIONS =====================
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // ===================== SET MIN DATE =====================
+  const dateInput = document.getElementById('date');
+  if (dateInput) {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    dateInput.min = `${yyyy}-${mm}-${dd}`;
+  }
+</script>
+</body>
+</html>
